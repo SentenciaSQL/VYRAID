@@ -1,0 +1,61 @@
+<section>
+  @if (game) {
+    <div class="page-title">
+      <div>
+        <h1>{{ game.name }}</h1>
+        <p>{{ game.statusReason }}</p>
+      </div>
+      <div class="actions">
+        @if (account) {
+          <button class="btn btn-primary" (click)="sync()" [disabled]="syncing || !game.configured">
+            {{ syncing ? 'Sincronizando…' : 'Sincronizar ahora' }}
+          </button>
+        } @else {
+          <a class="btn btn-primary" routerLink="/app/settings/accounts">Vincular</a>
+        }
+      </div>
+    </div>
+    <span class="badge" [class.badge-active]="game.status === 'ACTIVE'">{{ game.status }}</span>
+    @if (message) { <p class="muted">{{ message }}</p> }
+    @if (error) { <div class="status-banner">{{ error }}</div> }
+
+    @if (!game.configured) {
+      <div class="status-banner">Esta integración no está activa. No se consultan APIs ni se simulan estadísticas.</div>
+    }
+
+    @if (account) {
+      <div class="grid two">
+        <article class="card">
+          <h3>Perfil</h3>
+          <p><b>{{ account.displayName }}</b></p>
+          <p class="muted">ID: {{ account.externalId }}</p>
+          <p class="muted">Plataforma: {{ account.platform }}</p>
+          <p class="muted">Última sync: {{ (account.lastSyncedAt | date:'medium') || 'nunca' }}</p>
+          @if (profile?.normalizedPayload?.characters) {
+            <h4>Personajes</h4>
+            @for (c of profile.normalizedPayload.characters; track c.id) {
+              <div class="row"><span>{{ c.className }}</span><b>{{ c.light }}</b></div>
+            }
+          }
+        </article>
+        <article class="card">
+          <h3>Capacidades visibles</h3>
+          <div class="caps">
+            @if (has('STATISTICS')) { <a routerLink="/app/statistics">Estadísticas</a> }
+            @if (has('INVENTORY')) { <a routerLink="/app/inventory">Inventario</a> }
+            @if (has('MATCH_HISTORY')) { <a routerLink="/app/matches">Partidas</a> }
+            @if (has('CHALLENGES')) { <a routerLink="/app/challenges">Desafíos</a> }
+            @if (has('COMPARISON')) { <a routerLink="/app/compare">Comparar</a> }
+          </div>
+          <div>
+            @for (s of stats.slice(0,2); track s.id) {
+              <p><b>{{ s.mode }}</b> · {{ s.snapshotAt | date:'short' }}</p>
+            }
+          </div>
+        </article>
+      </div>
+    } @else {
+      <div class="empty">No hay una cuenta vinculada para {{ game.name }}.</div>
+    }
+  }
+</section>

@@ -1,0 +1,7 @@
+.filters { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.filters input, .filters select {
+  background: #0a1020; border: 1px solid var(--line); border-radius: 12px; padding: 0.65rem 0.8rem;
+}
+.items { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.item { display: grid; grid-template-columns: 48px 1fr; gap: 0.8rem; align-items: center; }
+.item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }

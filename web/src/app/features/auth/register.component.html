@@ -1,0 +1,15 @@
+<div class="auth">
+  <div class="panel card">
+    <img src="/branding/vyraid-logo-lockup-dark-transparent.png" alt="VYRAID">
+    <h1>Crea tu espacio</h1>
+    <p class="muted">VYRAID guarda tus vinculaciones. Las estadísticas llegan de las APIs oficiales cuando están configuradas.</p>
+    <form (ngSubmit)="submit()">
+      <label class="field"><span>Nombre visible</span><input [(ngModel)]="displayName" name="displayName" required minlength="3"></label>
+      <label class="field"><span>Correo</span><input type="email" [(ngModel)]="email" name="email" required></label>
+      <label class="field"><span>Contraseña (mín. 8)</span><input type="password" [(ngModel)]="password" name="password" required minlength="8"></label>
+      @if (error) { <p class="error">{{ error }}</p> }
+      <button class="btn btn-primary" [disabled]="loading">{{ loading ? 'Creando…' : 'Crear cuenta' }}</button>
+    </form>
+    <p>¿Ya tienes cuenta? <a routerLink="/login">Entrar</a></p>
+  </div>
+</div>

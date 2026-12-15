@@ -1,0 +1,7 @@
+.cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.two { grid-template-columns: 1.2fr 0.8fr; margin: 1rem 0; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+.row, .metrics { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+.metrics-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.stat-block { margin-top: 0.8rem; }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }

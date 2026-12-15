@@ -1,0 +1,27 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Videojuegos</h1>
+      <p>Cada ficha muestra el estado real de la integración. Nada aparece como operativo si faltan credenciales o aprobación.</p>
+    </div>
+  </div>
+  <div class="grid cards">
+    @for (game of games; track game.id) {
+      <article class="card">
+        <div class="head">
+          <h3>{{ game.name }}</h3>
+          <span class="badge" [class]="badge(game.status)">{{ game.status }}</span>
+        </div>
+        <p class="muted">{{ game.publisher }} · {{ game.provider }}</p>
+        <p>{{ game.statusReason }}</p>
+        <div class="caps">
+          @for (cap of game.capabilities; track cap) { <span class="badge badge-off">{{ cap }}</span> }
+        </div>
+        @if (game.documentationUrl) {
+          <a [href]="game.documentationUrl" target="_blank" rel="noreferrer">Documentación oficial</a>
+        }
+        <a class="btn btn-ghost" [routerLink]="['/app/games', game.id]">Abrir</a>
+      </article>
+    }
+  </div>
+</section>

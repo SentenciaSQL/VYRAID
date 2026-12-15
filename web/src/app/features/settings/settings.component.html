@@ -1,0 +1,54 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Cuentas conectadas</h1>
+      <p>OAuth oficial para Bungie y Steam. LoL usa Riot ID público si hay clave. VALORANT y CoD no se fingen activos.</p>
+    </div>
+  </div>
+  @if (message) { <div class="status-banner">{{ message }}</div> }
+  @if (error) { <div class="status-banner">{{ error }}</div> }
+
+  <div class="grid two">
+    @for (game of games; track game.id) {
+      <article class="card">
+        <div class="head">
+          <h3>{{ game.name }}</h3>
+          <span class="badge" [class.badge-active]="game.status==='ACTIVE'">{{ game.status }}</span>
+        </div>
+        <p class="muted">{{ game.statusReason }}</p>
+        @if (game.id === 'destiny2') {
+          <button class="btn btn-primary" (click)="start('destiny2')" [disabled]="!game.configured">Vincular con Bungie</button>
+        }
+        @if (game.id === 'steam') {
+          <button class="btn btn-primary" (click)="start('steam')" [disabled]="!game.configured">Vincular con Steam OpenID</button>
+          <div class="inline">
+            <input placeholder="SteamID o vanity" [(ngModel)]="steamId">
+            <button class="btn btn-ghost" (click)="linkSteam()" [disabled]="!game.configured">Perfil público</button>
+          </div>
+        }
+        @if (game.id === 'league-of-legends') {
+          <div class="inline">
+            <input placeholder="Nombre#TAG" [(ngModel)]="riotId">
+            <button class="btn btn-ghost" (click)="linkLeague()" [disabled]="!game.configured">Vincular LoL</button>
+          </div>
+        }
+      </article>
+    }
+  </div>
+
+  <h2 style="margin:1.4rem 0 .8rem">Vinculadas</h2>
+  <div class="grid two">
+    @for (a of accounts; track a.id) {
+      <article class="card">
+        <h3>{{ a.gameName }}</h3>
+        <p>{{ a.displayName }} · {{ a.platform }}</p>
+        <p class="muted">ID {{ a.externalId }}</p>
+        <p class="muted">Sync {{ (a.lastSyncedAt | date:'medium') || 'nunca' }}</p>
+        <div class="inline">
+          <button class="btn btn-primary" (click)="sync(a.id)">Sincronizar</button>
+          <button class="btn btn-danger" (click)="unlink(a.id)">Desvincular</button>
+        </div>
+      </article>
+    } @empty { <div class="empty">Ninguna cuenta vinculada todavía.</div> }
+  </div>
+</section>

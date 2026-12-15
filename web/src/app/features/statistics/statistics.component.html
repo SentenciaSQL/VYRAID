@@ -1,0 +1,29 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Estadísticas</h1>
+      <p>Snapshots almacenados. La evolución sale de sincronizaciones sucesivas, no de una consulta en vivo.</p>
+    </div>
+    <label class="field">
+      <span>Cuenta</span>
+      <select [(ngModel)]="selected" (ngModelChange)="load()">
+        @for (a of accounts; track a.id) { <option [value]="a.id">{{ a.gameName }} · {{ a.displayName }}</option> }
+      </select>
+    </label>
+  </div>
+  @if (!accounts.length) { <div class="empty">Vincula y sincroniza una cuenta para ver estadísticas reales.</div> }
+  <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+    @for (stat of stats; track stat.id) {
+      <article class="card">
+        <h3>{{ stat.mode }}</h3>
+        <p class="muted">{{ stat.snapshotAt | date:'medium' }}</p>
+        <app-sparkline [values]="series(stat)" />
+        @for (m of stat.metrics; track m.key) {
+          <div style="display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid var(--line)">
+            <span>{{ m.label }}</span><b>{{ m.value }}</b>
+          </div>
+        }
+      </article>
+    }
+  </div>
+</section>

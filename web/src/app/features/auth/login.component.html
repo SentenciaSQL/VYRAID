@@ -1,0 +1,14 @@
+<div class="auth">
+  <div class="panel card">
+    <img src="/branding/vyraid-logo-lockup-dark-transparent.png" alt="VYRAID">
+    <h1>Entra a VYRAID</h1>
+    <p class="muted">Conecta tus cuentas de juego y consulta datos reales, no estimaciones.</p>
+    <form (ngSubmit)="submit()">
+      <label class="field"><span>Correo</span><input type="email" [(ngModel)]="email" name="email" required></label>
+      <label class="field"><span>Contraseña</span><input type="password" [(ngModel)]="password" name="password" required></label>
+      @if (error) { <p class="error">{{ error }}</p> }
+      <button class="btn btn-primary" [disabled]="loading">{{ loading ? 'Entrando…' : 'Entrar' }}</button>
+    </form>
+    <p>¿No tienes cuenta? <a routerLink="/register">Crear cuenta</a></p>
+  </div>
+</div>

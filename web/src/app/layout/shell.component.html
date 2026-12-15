@@ -1,0 +1,31 @@
+<div class="shell">
+  <aside>
+    <a routerLink="/app/dashboard" class="brand">
+      <img src="/branding/vyraid-symbol-transparent.png" alt="VYRAID">
+      <div>
+        <strong>VYRAID</strong>
+        <small>Companion</small>
+      </div>
+    </a>
+    <nav>
+      <a routerLink="/app/dashboard" routerLinkActive="active">Panel</a>
+      <a routerLink="/app/games" routerLinkActive="active">Videojuegos</a>
+      <a routerLink="/app/statistics" routerLinkActive="active">Estadísticas</a>
+      <a routerLink="/app/inventory" routerLinkActive="active">Inventario</a>
+      <a routerLink="/app/matches" routerLinkActive="active">Partidas</a>
+      <a routerLink="/app/challenges" routerLinkActive="active">Desafíos</a>
+      <a routerLink="/app/compare" routerLinkActive="active">Comparar</a>
+      <a routerLink="/app/settings/accounts" routerLinkActive="active">Cuentas</a>
+    </nav>
+    <div class="user">
+      <div>
+        <strong>{{ auth.user()?.displayName }}</strong>
+        <small>{{ auth.user()?.email }}</small>
+      </div>
+      <button class="btn btn-ghost" (click)="auth.logout()">Salir</button>
+    </div>
+  </aside>
+  <main>
+    <router-outlet />
+  </main>
+</div>

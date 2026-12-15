@@ -1,0 +1,42 @@
+# Build
+**/target/
+**/dist/
+backend/target/
+**/.angular/
+**/.dart_tool/
+**/build/
+**/.idea/
+**/*.iml
+**/.vscode/
+**/.DS_Store
+
+# Secrets
+.env
+.env.local
+*.pem
+*.p12
+
+# Node
+**/node_modules/
+npm-debug.log*
+
+# Flutter
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+# keep pubspec.lock for the app
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.podspec
+mobile/.dart_tool/
+
+# Backend
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Logs / caches
+*.log
+.cache/
+branding/generated/
+
+# OS
+Thumbs.db
