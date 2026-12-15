@@ -1,0 +1,37 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Comparar jugadores</h1>
+      <p>Solo métricas compatibles del mismo videojuego. Perfiles privados no se comparan.</p>
+    </div>
+  </div>
+  <form class="card" (ngSubmit)="compare()">
+    <label class="field"><span>Tu cuenta</span>
+      <select [(ngModel)]="leftAccountId" name="left">
+        @for (a of accounts; track a.id) { <option [value]="a.id">{{ a.gameName }} · {{ a.displayName }}</option> }
+      </select>
+    </label>
+    <label class="field"><span>Otro jugador (nombre, ID externo o cuenta pública)</span>
+      <input [(ngModel)]="rightIdentifier" name="right" required>
+    </label>
+    <label class="field"><span>Modalidad</span>
+      <input [(ngModel)]="mode" name="mode">
+    </label>
+    <button class="btn btn-primary">Comparar</button>
+  </form>
+  @if (error) { <div class="status-banner">{{ error }}</div> }
+  @if (result) {
+    <article class="card" style="margin-top:1rem">
+      @if (!result.result?.metrics?.length) {
+        <p class="muted">{{ result.result?.right?.reason || 'No hay métricas compatibles.' }}</p>
+      }
+      @for (row of result.result?.metrics || []; track row.key) {
+        <div style="display:grid;grid-template-columns:1fr 90px 90px;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line)">
+          <span>{{ row.label }}</span>
+          <b>{{ row.left }}</b>
+          <b>{{ row.right }}</b>
+        </div>
+      }
+    </article>
+  }
+</section>

@@ -1,0 +1,28 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Inventario</h1>
+      <p>Objetos sincronizados. Los iconos llegan del proveedor cuando la API los expone.</p>
+    </div>
+  </div>
+  <div class="filters">
+    <select [(ngModel)]="selected" (ngModelChange)="load()">
+      @for (a of accounts; track a.id) { <option [value]="a.id">{{ a.gameName }}</option> }
+    </select>
+    <input placeholder="Buscar" [(ngModel)]="q" (ngModelChange)="load()">
+    <input placeholder="Rareza" [(ngModel)]="rarity" (ngModelChange)="load()">
+    <input placeholder="Categoría" [(ngModel)]="category" (ngModelChange)="load()">
+  </div>
+  <div class="grid items">
+    @for (item of items; track item.id) {
+      <article class="card item">
+        @if (item.iconUrl) { <img [src]="item.iconUrl" [alt]="item.name"> }
+        <div>
+          <strong>{{ item.name }}</strong>
+          <p class="muted">{{ item.rarity || '—' }} · {{ item.category || '—' }}</p>
+          <p class="muted">{{ item.location }} {{ item.equipped ? '· Equipado' : '' }}</p>
+        </div>
+      </article>
+    } @empty { <div class="empty">Sin objetos. Sincroniza Destiny 2 u otra integración con inventario.</div> }
+  </div>
+</section>

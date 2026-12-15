@@ -1,0 +1,10 @@
+.two { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.head { display: flex; justify-content: space-between; gap: .6rem; }
+.inline { display: flex; gap: .5rem; margin-top: .8rem; flex-wrap: wrap; }
+.inline input {
+  flex: 1;
+  background: #0a1020;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .65rem .8rem;
+}

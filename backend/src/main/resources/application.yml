@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: vyraid
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:vyraid}
+    username: ${POSTGRES_USER:vyraid}
+    password: ${POSTGRES_PASSWORD:vyraid}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      repositories:
+        enabled: false
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /api/v1/docs
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+vyraid:
+  jwt:
+    secret: ${VYRAID_JWT_SECRET:dev-only-change-me-please-use-32-chars-min}
+    access-ttl: 8h
+    refresh-ttl: 14d
+  crypto:
+    token-key: ${VYRAID_TOKEN_ENCRYPTION_KEY:0123456789abcdef0123456789abcdef}
+  cors:
+    allowed-origins: ${VYRAID_CORS_ORIGINS:http://localhost:4200,http://127.0.0.1:4200}
+  frontend-url: ${VYRAID_FRONTEND_URL:http://localhost:4200}
+  public-url: ${VYRAID_PUBLIC_URL:http://localhost:8080}
+  sync:
+    scheduled-interval-ms: 1800000
+    min-interval-ms: 120000
+  bungie:
+    api-key: ${BUNGIE_API_KEY:}
+    client-id: ${BUNGIE_CLIENT_ID:}
+    client-secret: ${BUNGIE_CLIENT_SECRET:}
+    redirect-uri: ${BUNGIE_REDIRECT_URI:http://localhost:8080/api/v1/integrations/bungie/callback}
+    api-base: https://www.bungie.net
+    platform-base: https://www.bungie.net/Platform
+  steam:
+    api-key: ${STEAM_API_KEY:}
+    realm: ${STEAM_REALM:http://localhost:8080}
+    return-to: ${STEAM_RETURN_TO:http://localhost:8080/api/v1/integrations/steam/callback}
+    api-base: https://api.steampowered.com
+  riot:
+    api-key: ${RIOT_API_KEY:}
+    default-region: ${RIOT_DEFAULT_REGION:europe}
+    default-platform: ${RIOT_DEFAULT_PLATFORM:euw1}

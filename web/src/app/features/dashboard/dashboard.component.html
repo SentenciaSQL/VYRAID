@@ -1,0 +1,76 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Panel</h1>
+      <p>Resumen a partir de datos sincronizados. Las APIs externas no se consultan al navegar.</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/app/settings/accounts">Vincular cuentas</a>
+  </div>
+
+  @if (loading) { <p class="muted">Cargando…</p> }
+  @if (error) { <div class="status-banner">{{ error }}</div> }
+
+  @if (data) {
+    @if (data.needsSetup?.length) {
+      <div class="status-banner">
+        Hay integraciones sin credenciales o pendientes de aprobación.
+        <a routerLink="/app/games">Ver catálogo</a>
+      </div>
+    }
+
+    <div class="grid cards">
+      @for (card of data.connectedAccounts; track card.account.id) {
+        <article class="card">
+          <div class="head">
+            <h3>{{ card.account.gameName }}</h3>
+            <span class="badge" [class.badge-active]="card.account.status === 'LINKED'">{{ card.account.status }}</span>
+          </div>
+          <p class="muted">{{ card.account.displayName || card.account.externalId }} · {{ card.account.platform }}</p>
+          <p class="muted">Última sync: {{ (card.account.lastSyncedAt | date:'short') || 'nunca' }}</p>
+          <a [routerLink]="['/app/games', card.account.gameId]">Abrir perfil</a>
+        </article>
+      } @empty {
+        <div class="empty">Todavía no hay videojuegos conectados. Vincula Destiny 2 cuando las credenciales de Bungie estén listas.</div>
+      }
+    </div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>Estadísticas destacadas</h3>
+        @for (stat of data.highlightedStats; track stat.gameId) {
+          <div class="stat-block">
+            <strong>{{ stat.gameName }}</strong>
+            <app-sparkline [values]="values(stat.metrics)" />
+            <div class="metrics">
+              @for (m of stat.metrics.slice(0,4); track m.key) {
+                <div><span>{{ m.label }}</span><b>{{ m.value }}</b></div>
+              }
+            </div>
+          </div>
+        } @empty { <p class="muted">Sincroniza una cuenta para ver métricas reales.</p> }
+      </article>
+      <article class="card">
+        <h3>Actividad reciente</h3>
+        @for (match of data.recentMatches; track match.id) {
+          <div class="row">
+            <b>{{ match.result || 'N/A' }}</b>
+            <span>{{ match.mode }}</span>
+            <span class="muted">{{ match.startedAt | date:'short' }}</span>
+          </div>
+        } @empty { <p class="muted">Sin partidas sincronizadas.</p> }
+      </article>
+    </div>
+
+    <article class="card">
+      <h3>Desafíos pendientes</h3>
+      <div class="grid metrics-grid">
+        @for (c of data.pendingChallenges; track c.id) {
+          <div>
+            <strong>{{ c.name }}</strong>
+            <p class="muted">{{ c.progress }} / {{ c.objective }}</p>
+          </div>
+        } @empty { <p class="muted">Nada pendiente o la integración no expone desafíos.</p> }
+      </div>
+    </article>
+  }
+</section>

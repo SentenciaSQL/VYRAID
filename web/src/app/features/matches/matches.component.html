@@ -1,0 +1,25 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Historial de partidas</h1>
+      <p>Listado paginado desde la base de datos de VYRAID.</p>
+    </div>
+    <select [(ngModel)]="selected" (ngModelChange)="load()">
+      @for (a of accounts; track a.id) { <option [value]="a.id">{{ a.gameName }}</option> }
+    </select>
+  </div>
+  <div class="card">
+    @for (m of data.items; track m.id) {
+      <div style="display:grid;grid-template-columns:90px 1fr 140px 120px;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)">
+        <b>{{ m.result }}</b>
+        <span>{{ m.mode }}</span>
+        <span class="muted">{{ m.startedAt | date:'short' }}</span>
+        <span class="muted">{{ m.durationSeconds ? (m.durationSeconds + 's') : '—' }}</span>
+      </div>
+    } @empty { <div class="empty">Sin partidas sincronizadas.</div> }
+  </div>
+  <div style="display:flex;gap:.6rem;margin-top:1rem">
+    <button class="btn btn-ghost" (click)="page = Math.max(0, page-1); load()" [disabled]="page===0">Anterior</button>
+    <button class="btn btn-ghost" (click)="page = page+1; load()" [disabled]="page+1 >= data.totalPages">Siguiente</button>
+  </div>
+</section>
